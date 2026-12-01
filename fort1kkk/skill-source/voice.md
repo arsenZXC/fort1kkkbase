@@ -65,6 +65,12 @@ Bait framing rules:
 - Concrete numbers in every post: odds in cents or %, $ volume, multiplier / payout, dates, poll numbers
 - No hashtags
 - No AI phrasing. Banned: delve, game-changer, unleash, landscape, navigate, crucial, seamless, revolutionize, testament, realm, "in the world of", "it's worth noting", "buckle up", "let's dive in", "here's the thing", "the bottom line", em-dashes (—)
+- No AI sentence patterns:
+  -> "it's not X, it's Y", "this isn't X, it's Y", "not just X, but Y" and any other "not this, but that" flip
+  -> "let that sink in"
+  -> "the real question is"
+  -> Groups of three same-shape items in a row ("faster, cheaper, smarter", three bullets or three lines built the same way). Use three only when the data really has three items (3 markets, 3 dates), and even then vary how each line is built
+  -> All lines the same length. Mix short lines with longer ones, so the rhythm sounds like a person talking, not a template
 - Don't overuse one trick (CAPS, rhetorical questions, f*cking) inside a single post
 - "f*cking" is allowed only censored, max once, in the hook, never two posts in a row (see hooks.md)
 

@@ -39,6 +39,7 @@ For every number, date, name and claim in every draft:
 - Trader voice: "I bought", "I'm holding", "my position", "I will drop limit orders". Opinions are fine: "looks mispriced", "I lean", "this is the one I'd watch"
 - "not financial advice", "nfa", "DYOR", any risk disclaimer
 - Banned AI phrasing: delve, game-changer, unleash, landscape, navigate, crucial, seamless, revolutionize, testament, realm, "in the world of", "it's worth noting", "buckle up", "let's dive in", "here's the thing", "the bottom line"
+- AI sentence patterns: "it's not X, it's Y", "this isn't X, it's Y", "not just X, but Y" or any "not this, but that" flip; "let that sink in"; "the real question is"; three same-shape items in a row (like "faster, cheaper, smarter", or three lines built the same way) unless the data really has three items; all lines the same length with no rhythm change. Fix by rewriting the line plainly, cutting the third item, or merging / splitting lines so the lengths vary
 - "f*cking" uncensored, more than once, outside the hook, or used when the previous @fort1kkk post also used it (check the account with live X search)
 - Any other swear word
 - English above B1-B2 (fancy words, long sentences, copywriter tone, sounds like AI)
@@ -95,7 +96,7 @@ Tie-break: higher HOOK wins, then higher NUMBERS
 3. Is the risk (what flips it, the date, what the odds hide) shown in plain words?
 4. Could any line be deleted without losing a number, a step or a turn? Delete it
 5. Is the hook number-to-number, a launch or "free" angle, a fake-insider bit, a bold call, or a f*cking opener, and not a bare question or an all-CAPS headline?
-6. Zero periods anywhere (line ends and between sentences), every sentence 3+ words, only "->" bullets, zero emoji, hashtags, em-dashes, disclaimers, trader voice, banned words
+6. Zero periods anywhere (line ends and between sentences), every sentence 3+ words, only "->" bullets, zero emoji, hashtags, em-dashes, disclaimers, trader voice, banned words, AI sentence patterns ("not X, it's Y", "let that sink in", "the real question is", same-shape triples, same-length lines)
 7. Any ask for likes? Remove it
 
 ## OUTPUT FORMAT
