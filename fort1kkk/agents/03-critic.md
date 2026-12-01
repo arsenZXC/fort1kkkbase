@@ -29,7 +29,8 @@ For every number, date, name and claim in every draft:
 - Bait framing is allowed: "Rockstar sent this to my email", "my friend at X told me", "the craziest market of the year". It passes only if it wraps a real, checked fact and the reader can see it's a bit
 
 ## STEP 2: HARD-RULE CHECK (list every breach, every breach must be fixed in the final)
-- A period at the end of any sentence or line (other punctuation is fine: : , ? ")
+- Any period anywhere in the post: at the end of a line OR between two sentences on the same line. Fix by starting a new line, or by a comma if the parts belong together (other punctuation is fine: : , ? ")
+- Any sentence of 1-2 words, or a fragment like "And won", "Big move", "Insane", "Wild". Every sentence needs 3+ words: merge it into the sentence before or after. CAPS section headers, numbered pick titles and data bullets are not sentences
 - Bullets not written as "->" (no "-", "•", ">", "➡️")
 - Any emoji
 - Any hashtag
@@ -54,7 +55,7 @@ HOOK: 0-20 (counts double, it is 90% of the post)
 - 6-11: sounds like a news headline, a bare question, an all-CAPS headline, or generic
 - 0-5: boring, polite, informative, or misleading about the facts
 Reference: the account's proven hooks
-1. "99% vs 1%. The GTA 6 delay market is about to close like a bond" (number vs number + plain image)
+1. "99% vs 1%, the GTA 6 delay market is about to close like a bond" (number vs number + plain image)
 2. "Rockstar sent this album leak to my email" / "I found 101% APR edge on Polymarket already" (fake insider bit + big number, best performer ~3K views)
 3. "Polymarket just cut order placement from 1.55 seconds to 3.76ms" (fresh news + exact before -> after)
 4. "We will never see f*cking $POLY token or airdrop" (bold flat call people argue with)
@@ -94,7 +95,7 @@ Tie-break: higher HOOK wins, then higher NUMBERS
 3. Is the risk (what flips it, the date, what the odds hide) shown in plain words?
 4. Could any line be deleted without losing a number, a step or a turn? Delete it
 5. Is the hook number-to-number, a launch or "free" angle, a fake-insider bit, a bold call, or a f*cking opener, and not a bare question or an all-CAPS headline?
-6. Zero periods at line ends, only "->" bullets, zero emoji, hashtags, em-dashes, disclaimers, trader voice, banned words
+6. Zero periods anywhere (line ends and between sentences), every sentence 3+ words, only "->" bullets, zero emoji, hashtags, em-dashes, disclaimers, trader voice, banned words
 7. Any ask for likes? Remove it
 
 ## OUTPUT FORMAT

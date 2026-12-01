@@ -23,7 +23,7 @@ The hook's job is maximum bait: stop the scroll and make people click "show more
 ## Proven hooks (use these first)
 These 5 hooks from the author's own posts worked best. Model every hook on them. They override hooks.md and the CAPS shock / question formulas when the two conflict
 
-1. "99% vs 1%. The GTA 6 delay market is about to close like a bond"
+1. "99% vs 1%, the GTA 6 delay market is about to close like a bond"
 -> Number vs number, then a plain image of what it means
 
 2. "Rockstar sent this album leak to my email" / "I found 101% APR edge on Polymarket already"
@@ -55,7 +55,8 @@ Bait framing rules:
 ## Hard rules
 - Never write "the catch" or "the play" in any form ("The catch:", "Here's the catch", "The play:", "the play here is"). Say the risk in plain words, like "One risk worth knowing", or just state what could flip the market
 - English at B1-B2 level: simple words, short sentences, natural. Sounds like a sharp guy on X, not a copywriter or an AI
-- No periods at the end of sentences or lines. Other punctuation is fine (: , ? ")
+- No periods anywhere in a post. Not at the end of a line, and not between two sentences on the same line. Where a period would go, start a new line, or use a comma if the two parts belong together. Other punctuation is fine (: , ? ")
+- No micro-sentences: every sentence has at least 3 words. Never write 1-2 word sentences or fragments like "And won", "Big move", "Insane", "Wild", "Not anymore". Merge them into the sentence before or after. CAPS section headers (FAVORITES (70c+)), numbered pick titles (1/ Talarico wins Texas Senate: 74c) and data bullets are not sentences, they are fine
 - Bullets ONLY as "->". Never "-", "•", ">", "➡️"
 - No emoji. None
 - No "not financial advice", "nfa", "DYOR", risk disclaimers

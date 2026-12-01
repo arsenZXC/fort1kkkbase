@@ -11,7 +11,7 @@ Best for: elections, big event nights, tournaments, anything with many related m
 Skeleton:
 - Hook: the headline market number + $ volume ("Dems are 76c to take the Senate on Polymarket, with $20M traded on that market alone")
 - The one question everything depends on ("Almost every big market tonight comes down to one question: are the polls right?")
-- "I went through the biggest ones and picked N. X favorites, X coin flips, X cheap underdogs"
+- "I went through the biggest ones and picked N: X favorites, X coin flips, X cheap underdogs"
 - One line: prices are from writing time, payouts ignore fees
 - CAPS section headers by tier: FAVORITES (70c+) / COIN FLIPS (around 50c) / CHEAP UNDERDOGS (under 30c)
 - Each pick: "1/ [Outcome]: 74c (other side 28c)" -> 2-3 "->" bullets with volume and data -> 1-3 short lines of read -> one practical note (when results come, what to watch)
@@ -60,9 +60,9 @@ Skeleton:
 Best for: 95c+ near-certain outcomes, status-quo markets close to resolution
 
 Skeleton:
-- Spread hook ("98% vs 2%. About as close to a bond as Polymarket gets")
+- Spread hook ("98% vs 2%, about as close to a bond as Polymarket gets")
 - The current situation in 1-2 lines
-- The math: "Yes at 97c pays $1 if X holds through [date]. That's roughly 3% in 9 days"
+- The math: "Yes at 97c pays $1 if X holds through [date], that's roughly 3% in 9 days"
 - The other outcomes with odds, and what they'd need to flip
 - "One risk worth knowing": the single event that could move it, with date
 - Calm confident close
@@ -99,7 +99,7 @@ Skeleton:
 Best for: bookmark posts, lessons from many markets, how-to
 
 Skeleton:
-- Hook: big time / data invested vs reader's time ("I tracked 40 resolved election markets. Here's what matters in 45 seconds")
+- Hook: big time / data invested vs reader's time ("I tracked 40 resolved election markets, here's what matters in 45 seconds")
 - The main mistake people make
 - 5 short points, each: "Name -> what to do -> what you get"
 - Close: worth saving for the next event (no emoji)
