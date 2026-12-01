@@ -20,5 +20,5 @@ sed -i 's/^# AGENT 02: WRITER (fort1kkk Writer skill)$/# AGENT 02: WRITER (fort1
 a=$(grep -n "^# AGENT 02: WRITER" GROK-BOT.md | cut -d: -f1); b=$(grep -n "^# AGENT 03" GROK-BOT.md | cut -d: -f1)
 sed -i -E "${a},${b}s/^# (THE FORT1KKK WRITER SKILL.*|STYLES|HOOKS|REACH RULES|EXAMPLES.*)$/# AGENT 02 WRITER SKILL: \1/" GROK-BOT.md
 T=$(mktemp -d); mkdir -p "$T/fort1kkk-writer"; cp $S/voice.md "$T/fort1kkk-writer/SKILL.md"; cp -r $S/references "$T/fort1kkk-writer/"
-rm -f fort1kkk-writer-skill.zip; (cd "$T" && zip -qr - fort1kkk-writer) > fort1kkk-writer-skill.zip; rm -rf "$T"
-echo "built: agents/02-writer.md, GROK-BOT.md, fort1kkk-writer-skill.zip"
+SC=$(ls -d /root/.claude/skills/synced/*/skill-creator 2>/dev/null | head -1); if [ -n "$SC" ]; then (cd "$SC" && python3 -m scripts.package_skill "$T/fort1kkk-writer" "$T" >/dev/null) && cp "$T/fort1kkk-writer.skill" .; else (cd "$T" && zip -qr - fort1kkk-writer) > fort1kkk-writer.skill; fi; rm -rf "$T"
+echo "built: agents/02-writer.md, GROK-BOT.md, fort1kkk-writer.skill"
