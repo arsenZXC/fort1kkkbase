@@ -1,0 +1,45 @@
+:root{--acc:#1f4fd8;--ink:#151515}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:'EB Garamond',serif;color:var(--ink)}
+#src{position:absolute;left:-5000px;width:345px}
+.page{width:819px;height:1024px;background:#fff;position:relative;margin:20px auto;overflow:hidden}
+.rh{position:absolute;top:30px;left:50px;right:50px;display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:2.6px;text-transform:uppercase}
+.rh .hand{text-transform:none;letter-spacing:1.6px}
+.rf{position:absolute;bottom:22px;left:50px;right:50px;display:flex;justify-content:space-between;font-size:10.5px;font-style:italic;color:#555}
+.cols{position:absolute;left:50px;right:50px;top:78px;bottom:52px;display:flex;gap:17px}
+.cols .sep{width:1px;background:var(--ink);flex:none}
+.col{flex:1;overflow:hidden;height:100%}
+.title{position:absolute;left:50px;right:50px;top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center;padding:22px 0 20px}
+.title .l1,.title .l3{font-size:47px;line-height:1.08;font-weight:500}
+.title .l2{font-size:52px;line-height:1.12;font-style:italic;color:var(--acc);font-weight:500}
+.title .sub{margin-top:12px;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.page.first .cols{top:318px}
+p{font-size:16.4px;line-height:1.45;text-align:justify;hyphens:auto;margin-bottom:11px}
+p.cut{text-align-last:justify;margin-bottom:0}
+.drop{float:left;font-size:69px;line-height:.82;margin:5px 8px 0 0;font-weight:500}
+h2{font-size:21px;font-weight:400;font-variant:small-caps;letter-spacing:.3px;margin:16px 0 8px;line-height:1.15}
+h2 .n{color:var(--acc);font-style:italic;font-variant:normal;margin-right:4px}
+.col>h2:first-child{margin-top:2px}
+h2.sum{color:var(--acc);font-style:italic;font-variant:normal;font-size:26px}
+.eq{font-style:italic;text-align:center;font-size:17px;line-height:1.55;margin:4px 0 13px}
+.rule{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 6px 11px;margin:10px 0 16px;text-align:center}
+.rl{color:var(--acc);font-size:10px;letter-spacing:3px;margin-bottom:4px}
+.rt{font-style:italic;font-weight:600;font-size:16px;line-height:1.38}
+.fig{margin:6px 0 12px}
+.fig svg{display:block;font-family:'EB Garamond',serif;overflow:visible}
+.cap{text-align:center;font-style:italic;font-size:11.5px;margin-top:4px;color:#333}
+.tbl{margin:6px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14.8px}
+th{font-variant:small-caps;font-weight:400;text-align:left;background:#f0f1f4;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 5px;font-size:14.5px}
+td{padding:3px 5px}
+th:not(:first-child),td:not(:first-child){text-align:right}
+tr.tot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+.final{text-align:center;font-size:25px;margin-top:22px;padding:22px 0 10px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.final i{color:var(--acc)}
+
+.ck{list-style:none;margin:4px 0 10px}
+.ck li{font-size:16px;line-height:1.35;padding:7px 0 7px 30px;border-bottom:1px solid #ddd;position:relative}
+.ck li:before{content:"";position:absolute;left:2px;top:9px;width:14px;height:14px;border:1.3px solid var(--acc)}
+.ck li:first-child{border-top:1px solid var(--ink)}
+.ck li:last-child{border-bottom:1px solid var(--ink)}
