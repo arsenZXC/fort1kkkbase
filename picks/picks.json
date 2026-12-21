@@ -1,7 +1,7 @@
 [
-  { "team": "Cavaliers",     "tick": "CLE", "opp": "Knicks",              "league": "NBA",            "when": "Tomorrow", "time": "1:00 AM", "cents": 53, "pays": 1.89, "base": "#C11F5E", "theme": "light" },
-  { "team": "Athletic Club", "tick": "BIL", "opp": "Real Betis Balompié", "league": "La Liga",        "when": "Tonight",  "time": "9:00 PM", "cents": 51, "pays": 1.96, "base": "#C41E34", "theme": "light" },
-  { "team": "Chelsea FC",    "tick": "CHE", "opp": "Aston Villa FC",      "league": "Premier League", "when": "Tonight",  "time": "9:00 PM", "cents": 48, "pays": 2.08, "base": "#1F2EDC", "theme": "light" },
-  { "team": "Pelicans",      "tick": "NOP", "opp": "Grizzlies",           "league": "NBA",            "when": "Tomorrow", "time": "2:00 AM", "cents": 39, "pays": 2.56, "base": "#A08040", "theme": "dark"  },
-  { "team": "Hornets",       "tick": "CHA", "opp": "76ers",               "league": "NBA",            "when": "Tomorrow", "time": "1:00 AM", "cents": 46, "pays": 2.17, "base": "#F3F4F6", "theme": "dark"  }
+  {"team": "Cavaliers", "tick": "CLE", "opp": "Knicks", "league": "NBA", "when": "Tomorrow", "time": "1:00 AM", "cents": 53, "pays": 1.89, "base": "#C11F5E", "theme": "light", "oppTick": "NYK"},
+  {"team": "Athletic Club", "tick": "BIL", "opp": "Real Betis Balompié", "league": "La Liga", "when": "Tonight", "time": "9:00 PM", "cents": 51, "pays": 1.96, "base": "#C41E34", "theme": "light", "oppTick": "BET"},
+  {"team": "Chelsea FC", "tick": "CHE", "opp": "Aston Villa FC", "league": "Premier League", "when": "Tonight", "time": "9:00 PM", "cents": 48, "pays": 2.08, "base": "#1F2EDC", "theme": "light", "oppTick": "AVL"},
+  {"team": "Pelicans", "tick": "NOP", "opp": "Grizzlies", "league": "NBA", "when": "Tomorrow", "time": "2:00 AM", "cents": 39, "pays": 2.56, "base": "#A08040", "theme": "dark", "oppTick": "MEM"},
+  {"team": "Hornets", "tick": "CHA", "opp": "76ers", "league": "NBA", "when": "Tomorrow", "time": "1:00 AM", "cents": 46, "pays": 2.17, "base": "#F3F4F6", "theme": "dark", "oppTick": "PHI"}
 ]
