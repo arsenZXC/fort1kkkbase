@@ -46,6 +46,18 @@ from shapely.ops import unary_union
 print('strokes vs icon, area diff:', unary_union([b.buffer(1e-4) for b in bars.values()]).symmetric_difference(icon).area)
 eye = {k: Polygon(r).buffer(-5.5).buffer(2.5) for k, r in zip(('top', 'mid', 'bot'), (rings[3], rings[2], rings[1]))}
 w = evenodd(flatten(paths[0])); letters = sorted(w.geoms, key=lambda g: g.bounds[0]); print('letters', len(letters))
+# on-curve anchor points of every letter, for the 'pen tool' look
+def anchors(d):
+    tok = re.findall(r'[MLHVCZ]|-?\d*\.?\d+(?:e-?\d+)?', d); i = 0; cur = (0, 0); out = []; c = ''
+    while i < len(tok):
+        if tok[i] in 'MLHVCZ': c = tok[i]; i += 1
+        if c == 'Z': continue
+        n = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6}[c]; v = [float(q) for q in tok[i:i+n]]; i += n
+        cur = (v[0], cur[1]) if c == 'H' else (cur[0], v[0]) if c == 'V' else (v[-2], v[-1]); out.append(cur)
+        if c == 'M': c = 'L'
+    return out
+from shapely.geometry import Point
+pts = anchors(paths[0]); pen = [[[round((x-CX)*S, 5), round(-(y-CY)*S, 5)] for x, y in pts if g.buffer(1).contains(Point(x, y))] for g in letters]
 print({k: [round(q) for q in v.bounds] for k, v in eye.items()})
 json.dump({'icon': pack(icon), 'plate': pack(Polygon(rings[0]).buffer(-3)), 'bars': {k: pack(v) for k, v in bars.items()},
- 'eyes': {k: pack(v) for k, v in eye.items()}, 'letters': [pack(g) for g in letters]}, open('geometry.json', 'w'))
+ 'eyes': {k: pack(v) for k, v in eye.items()}, 'letters': [dict(pack(g), pen=pen[i]) for i, g in enumerate(letters)]}, open('geometry.json', 'w'))

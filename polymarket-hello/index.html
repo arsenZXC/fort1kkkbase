@@ -1,15 +1,18 @@
 <!doctype html><meta charset="utf-8"><title>hello @polymarket</title>
 <style>@font-face{font-family:"Inter Variable";src:url(node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:"JetBrains Mono Variable";src:url(node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2);font-weight:100 800}
 html,body{margin:0;background:#000;height:100%;display:grid;place-items:center}canvas{width:100vw;max-height:100vh;object-fit:contain}</style>
 <canvas id="c"></canvas>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
-// ?film=wake|market &w=1920 &n=4   opens a live preview; render.mjs drives window.shoot()
+// ?film=wake|market|mark &w=1920 &n=4   opens a live preview; render.mjs drives window.shoot()
 import { Stage } from './src/engine.js';
-const q = new URLSearchParams(location.search), w = +(q.get('w') || 1280), h = Math.round(w * 9 / 16);
-const geo = await (await fetch('geometry.json')).json(), mod = await import(`./src/${q.get('film') || 'wake'}.js`);
-await document.fonts.load('600 76px "Inter Variable"');
-const cv = document.getElementById('c'), st = new Stage(cv, w, h), film = mod.default(st, geo);
+import { Stage2 } from './src/stage2d3d.js';
+const q = new URLSearchParams(location.search), w = +(q.get('w') || 1080);
+const geo = await (await fetch('geometry.json')).json(), mod = await import(`./src/${q.get('film') || 'mark'}.js`);
+const h = mod.square ? w : Math.round(w * 9 / 16);
+for (const f of ['600 76px "Inter Variable"', '500 13px "JetBrains Mono Variable"']) await document.fonts.load(f, 'A9¢%');
+const cv = document.getElementById('c'), st = new (mod.square ? Stage2 : Stage)(cv, w, h), film = mod.default(st, geo);
 window.info = { duration: film.duration, E: film.E, fast: film.fast };
 window.shoot = async (f, fps, n, q = .97) => { st.frame(film, f, fps, n); const b = await new Promise(r => cv.toBlob(r, 'image/jpeg', q)); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 window.ready = true;

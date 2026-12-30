@@ -1,5 +1,5 @@
 """Original score + sound design, synthesised from scratch. Event times mirror E in src/wake.js and src/market.js.
-python3 audio.py wake|market out.wav"""
+python3 audio.py wake|market|mark out.wav"""
 import sys, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
@@ -133,6 +133,42 @@ def market():
     m.add(bell(84, 2.0), 10.5, .24, 0, .6); m.add(bell(77, 2.0), 10.5, .16, 0, .6)
     return master(m, D, 1.3)
 
+def mark():
+    """18 s, 120 bpm, 9 bars. The tail is folded back onto the start, so the file loops without a seam."""
+    D = 18.; n = int(D*SR); dr = Mix(D+4); mu = Mix(D+4); fx = Mix(D+4)
+    chords = [(0, 2, 45, (57, 60, 64, 67, 71)), (2, 4, 41, (57, 60, 64, 65, 72)), (4, 6, 48, (55, 60, 64, 67, 74)), (6, 8, 45, (57, 60, 64, 67, 71)), (8, 9, 41, (57, 60, 65, 69, 72)), (9, 10, 43, (55, 59, 62, 67, 74)),
+              (10, 12, 48, (55, 60, 64, 67, 71)), (12, 14, 45, (57, 60, 64, 67, 71)), (14, 16, 41, (57, 60, 64, 65, 72)), (16, 17, 43, (55, 59, 62, 67, 74)), (17, 18, 40, (56, 59, 62, 64, 71))]
+    for i in range(36):
+        t = i*.5
+        if t not in (3.5, 9.5, 11.): dr.add(kick(.42, 165, 47, 7.5), t, .78, send=.03)     # breath before each drop
+        if i % 2: c = filt(noise(.22), [900, 6500], 'band')*np.exp(-T(.22)*24); dr.add(c+np.roll(c, int(.011*SR))*.6, t, .24, .05, .22)
+        dr.add(filt(noise(.09), 7500, 'high')*np.exp(-T(.09)*42), t+.25, .13, .25, .05)
+        for q in (.125, .375): dr.add(filt(noise(.03), 9000, 'high')*np.exp(-T(.03)*150), t+q, .055, -.3, .05)
+    for a, b, root, ch in chords:
+        mu.add(pad(ch, b-a+.25, .05, .3, 1500), a, .30, send=.45)
+        for k in range(int(round((b-a)/.125))):                                       # rolling off-beat bass
+            if k % 4 in (2, 3) or k % 16 == 5:
+                m = root-12+(12 if k % 8 == 7 else 0); mu.add(pluck(m, .2, 520)+.55*np.sin(2*np.pi*hz(m)*T(.2))*np.exp(-T(.2)*7)*adsr(int(.2*SR), .003, .04), a+k*.125, .30, send=.02)
+        for s in (0, .375, .75, 1.25, 1.625):                                          # chord stabs
+            if a+s < b-.01: mu.add(sum(pluck(q+12, .32, 3000) for q in ch[1:4])/3, a+s, .46, .15 if s % .5 else -.15, .35)
+    # --- picture sounds
+    def hit(t, g=1., n=76): fx.add(filt(noise(1.3), [2200, 12000], 'band')*np.exp(-T(1.3)*5), t, .11*g, 0, .5); fx.add(glass(n, 1.0), t, .17*g, 0, .5); fx.add(boom(1.0, 44), t, .28*g, send=.1)
+    clk = lambda t, g=1., p=0: fx.add(tick(2700, .03), t, .34*g, p, .15)
+    for t, q in ((0, 88), (4, 81), (5, 84), (6, 76), (10, 79), (10.5, 84), (11.5, 88), (12.5, 76), (13.5, 83), (14, 79), (14.5, 76), (15, 88), (15.5, 72), (15.75, 81), (16, 76), (16.75, 84), (17, 88)): hit(t, 1.25 if t in (4, 11.5, 16, 17) else .8 if t % 1 else 1., q)
+    for t in (.48, 1.0, 1.22, 1.38, 1.62, 2.02, 2.27, 2.44, 2.74, 2.88, 3.0, 3.13, 3.24, 3.37): clk(t, .8, -.2)
+    for a, b, f0, f1 in ((.34, .5, 500, 2600), (1.84, 2.02, 300, 1500), (2.27, 2.45, 1500, 500), (2.74, 2.88, 900, 3500), (3.0, 3.13, 1100, 4000), (3.24, 3.37, 1300, 4500), (3.5, 4.0, 500, 7000), (4.4, 4.75, 700, 6000), (9.15, 9.46, 5000, 300), (9.44, 9.95, 600, 5000), (11.2, 11.5, 400, 6000), (12.36, 12.6, 3000, 400), (13.85, 14.05, 600, 4000)): fx.add(whoosh(b-a+.06, f0, f1, .8), a, .20, 0, .25)
+    for i, q in enumerate((69, 71, 72, 76, 77, 81, 83, 84, 88, 91)): fx.add(bell(q, .9, 1.4), 6.5+i*.25, .20, -.6+i*.13, .45); clk(6.5+i*.25, .7, -.6+i*.13); fx.add(whoosh(.18, 900+i*150, 4200, .5), 6.5+i*.25, .06, -.6+i*.13, .2)   # a note per letter
+    for i in range(28): fx.add(tick(3300+rs.uniform(-600, 600), .02), 12.58+i*.021, .11, -.3, .1)
+    fx.add(bell(88, 1.2), 13.25, .18, 0, .5); clk(13.25)
+    fx.add(sweeptone(45, 69, .34), 16.05, .18, 0, .3); fx.add(boom(1.2, 50), 16.34, .35, send=.2); x = filt(noise(.42), [2500, 9000], 'band')*(np.sin(2*np.pi*31*T(.42)) > .3)*np.exp(-T(.42)*3); fx.add(x, 16.3, .05, 0, .3)
+    for i, q in enumerate((88, 83, 80, 76, 74, 71, 68, 64)): fx.add(pluck(q, .5, 4200), 17+i*.125, .15, (-1)**i*.5, .5)
+    # side-chain: music ducks under every kick
+    N = len(mu.dry); tt = np.arange(N)/SR; duck = 1-.62*np.exp(-(tt % .5)/.085)*np.minimum(1, (tt % .5)/.004+.0)
+    x = dr.dry+.6*reverb(dr.wet, 1.2)+(mu.dry+.7*reverb(mu.wet))*duck[:, None]+fx.dry+.7*reverb(fx.wet)
+    y = x[:n].copy(); tail = x[n:2*n]; y[:len(tail)] += tail                            # fold the tail -> seamless loop
+    y = np.concatenate([y, y]); y = filt(y, 28, 'high')[n:]; y = np.tanh(y*.85)
+    return y/np.abs(y).max()*.86
+
 if __name__ == '__main__':
-    x = {'wake': wake, 'market': market}[sys.argv[1]](); wavfile.write(sys.argv[2], SR, (x*32767).astype(np.int16))
+    x = {'wake': wake, 'market': market, 'mark': mark}[sys.argv[1]](); wavfile.write(sys.argv[2], SR, (x*32767).astype(np.int16))
     e = np.sqrt((x**2).mean(1)); w = SR//2; print(sys.argv[1], len(x)/SR, 'peak %.2f' % np.abs(x).max(), 'rms/0.5s dB', [round(20*np.log10(e[i:i+w].mean()+1e-6)) for i in range(0, len(e), w)])
