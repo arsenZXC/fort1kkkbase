@@ -1,14 +1,12 @@
-# $23K went out to 28 Polymarket wallets, $52K came back at 2 AM
+# 62 linked Polymarket wallets turned $180K into $437K on the Iran strikes
 
 ![cover](00_cover.png)
 
-One account funded 28 others, and every one of them bet on a strike on Iran  
+Together they put $180,347 on a strike, and their winning shares were worth $437,398  
   
-The strikes started hours later, and around 2 AM almost all of them sent their winnings back, $52,370 in 22 minutes  
+One of these accounts funded 28 others, and around 2 AM almost all of them sent their winnings back, $52,370 in 22 minutes  
   
 That's only one of the 4 networks I'm about to show you  
-  
-Together, 62 linked wallets put $180K on this bet, and the winning shares were worth $437K  
   
 BETINT (@Dan_Zmann) published [the original report](https://www.betint.net/p/four-polymarket-wallet-clusters-placed) on January 1  
 I rebuilt the wallet list, traced every bet on-chain and found 2 more wallets that weren't in it  
