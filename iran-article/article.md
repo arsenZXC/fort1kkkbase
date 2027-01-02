@@ -120,7 +120,9 @@ Here is the first one: [out on Polygon](https://polygonscan.com/tx/0x2a257a43e10
 The best result here belongs to [pudgykoala1761](https://polymarket.com/@pudgykoala1761)  
 $4,986 at 36c became $13,850, and it's the only market this account has ever traded  
   
-At 7 AM on January 2, about $231K was still sitting in Network B, and 2 of the wallets hadn't claimed yet  
+Then on the morning of January 2 all 23 wallets cashed out  
+  
+$256,071 left Polymarket between 7:14 and 8:47 AM, one wallet after another, and every balance is now zero  
   
 ![10_pudgykoala1761](10_pudgykoala1761.png)  
   
@@ -204,16 +206,18 @@ Between 5:54 and 6:04 AM on January 2, 0x274c put $32,000 on Yes at an average o
 It's the only one of the 62 that has made a new bet since the strikes  
   
 -> it pays about $36,400 if the leader changes by January 31  
--> the price had already dropped to around 81c by 7 AM  
+-> the price dropped to around 81c by 7 AM and 72c by 10:16 AM  
 -> this account lost $2,000 on a similar leadership market before  
   
 ![19_0x274c](19_0x274c.png)  
   
 ![20_leadership_market](20_leadership_market.png)  
   
-2/ The $231K in Network B  
+2/ Where Network B's $256K went  
   
-If it all goes to one address, like in Network C, that would say a lot about who is behind the 23 accounts  
+All 23 withdrawals went through the same bridge, and I haven't found the other side yet  
+  
+If the money lands on one address, like in Network C, that would say a lot about who is behind these accounts  
   
 3/ Two accounts standing right next to these networks  
   
@@ -325,6 +329,6 @@ NETWORK C, 29 wallets
   
 ![24_list_C](24_list_C.png)  
   
-Save this one, because the Network B money still has to move somewhere  
+Save this one, because Network B's $256K has to show up somewhere  
   
 Which network looks the strangest to you: A, B, C or D?
